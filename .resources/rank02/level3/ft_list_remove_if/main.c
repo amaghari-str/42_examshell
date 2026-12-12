@@ -13,7 +13,12 @@ void	print_list(t_list **begin_list)
 	}
 }
 
-int		main(void)
+int compare(void *a, void *b)
+{
+    return strcmp((char *)a, (char *)b);
+}
+
+int main()
 {
 	char straa[] = "String aa";
 	t_list *aa = malloc(sizeof(t_list));
@@ -43,6 +48,6 @@ int		main(void)
 
 	print_list(begin_list);
 	printf("----------\n");
-	ft_list_remove_if(begin_list, straa, strcmp);
+	ft_list_remove_if(begin_list, straa, compare);
 	print_list(begin_list);
 }
